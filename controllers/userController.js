@@ -7,8 +7,7 @@ exports.addUser = (req, res) => {
 	const newUser = { is: users.length + 1, name, email }
 	users.push(newUser)
 	res.status(201).send(newUser)
-	res.send(`user name is ${name}, and email is ${email}`)
-	res.send('all user list ... (')
+
 }
 exports.getUsers = (req, res) => {
 	res.send(users)
