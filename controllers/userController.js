@@ -1,14 +1,34 @@
-let users = []
+const User = require('../models/user_model');
 
-exports.addUser = (req, res) => {
-	const { name, email } = req.body
-	if (!name || !email)
-		return res.status(400).send('name emaail are not required')
-	const newUser = { is: users.length + 1, name, email }
-	users.push(newUser)
-	res.status(201).send(newUser)
+exports.addUser = async (req, res) => {
+  try {
+    const { name, email, age } = req.body;
 
-}
-exports.getUsers = (req, res) => {
-	res.send(users)
-}
+    if (!name || !email || !age) {
+      return res.status(400).json({ success: false, message: 'Name, email, and age are required' });
+    }
+
+    const newUser = await User.create({ name, email, age });
+
+    res.status(201).json({
+      success: true,
+      message: 'User added successfully',
+      user: newUser
+    });
+  } catch (error) {
+    res.status(500).json({ success: false, message: error.message });
+  }
+};
+
+exports.getUsers = async (req, res) => {
+  try {
+    const users = await User.find();
+    res.json({
+      success: true,
+      count: users.length,
+      users
+    });
+  } catch (error) {
+    res.status(500).json({ success: false, message: error.message });
+  }
+};

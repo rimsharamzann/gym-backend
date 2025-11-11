@@ -1,13 +1,16 @@
+const express = require('express')
+const connectDB = require('./config/db')
+const userRoutes = require('./routes/userRoutes')
 
-const express = require('express');
-const app = express();
+const app = express()
 
-app.use(express.json());
+connectDB()
 
-const userRoutes = require('./routes/userRoutes'); 
-app.use('/users', userRoutes);
+app.use(express.json())
 
-const PORT = 3000;
-app.listen(PORT, () => {
-  console.log(`Server is running on http://localhost:${PORT}`);
-});
+app.use('/users', userRoutes)
+
+const PORT = process.env.PORT || 5000
+app.get('/', (req, res) => res.send('Server is running!'))
+
+app.listen(PORT, () => console.log(`Server running on port ${PORT}`))
